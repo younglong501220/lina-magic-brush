@@ -28,7 +28,7 @@ export const HUD: React.FC<HUDProps> = ({
   const paintPct = Math.round((stats.paintKarma / totalKarma) * 100);
   const thinnerPct = 100 - paintPct;
 
-  let karmaTitle = '初抵荒廢之國';
+  let karmaTitle = '初抵褪色之地';
   let karmaColor = 'text-slate-300';
   if (stats.paintKarma > stats.thinnerKarma + 20) {
     karmaTitle = '守護者傾向 (Guardian)';

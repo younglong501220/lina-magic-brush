@@ -24,7 +24,7 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({ dialogue, onDismiss })
             <span className="font-bold text-amber-300 text-sm tracking-wide">
               {dialogue.speaker}
             </span>
-            <span className="text-[11px] text-slate-400">荒廢之國指引</span>
+            <span className="text-[11px] text-slate-400">褪色之地指引</span>
           </div>
           <p className="text-slate-200 text-sm leading-relaxed font-normal">
             {dialogue.text}

@@ -95,7 +95,7 @@ export default function App() {
           className="text-base sm:text-lg font-black tracking-tight text-white flex items-center gap-2 hover:text-sky-300 transition-colors"
         >
           <span className="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
-          傳奇米奇：荒廢之國的畫筆
+          琳娜的魔法畫筆：褪色之地
         </a>
 
         {/* Zone 2: Clean text navigation links */}
@@ -197,7 +197,7 @@ export default function App() {
               )}
             </div>
             <p className="text-slate-400 leading-relaxed text-[11px]">
-              修復虛幻斷橋、溶穿腐蝕路障，感化或消滅最初的墨水怪（Spatter）。
+              修復虛幻斷橋、溶穿腐蝕路障，感化或消滅最初的墨滴怪（Spatter）。
             </p>
           </div>
 
@@ -219,7 +219,7 @@ export default function App() {
               )}
             </div>
             <p className="text-slate-400 leading-relaxed text-[11px]">
-              垂直齒輪跳躍、避開懸鐘機關，使用迴旋攻擊擊飛墨滴並尋得汽船威利汽笛。
+              垂直齒輪跳躍、避開懸鐘機關，使用迴旋攻擊擊飛墨滴並尋得老式留聲機唱針。
             </p>
           </div>
 
@@ -233,7 +233,7 @@ export default function App() {
             }`}
           >
             <div className="flex items-center justify-between mb-1.5">
-              <span className="font-bold text-rose-400">第三章 · 決戰影之污斑</span>
+              <span className="font-bold text-rose-400">第三章 · 決戰墨影巨怪</span>
               {currentLevelId === 3 && (
                 <span className="text-[10px] bg-rose-950 text-rose-300 px-2 py-0.5 rounded border border-rose-800">
                   進行中
@@ -251,7 +251,7 @@ export default function App() {
       <footer className="mt-auto border-t border-slate-800/80 bg-slate-950 px-6 py-4 text-xs text-slate-500">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>
-            致敬經典《迪士尼傳奇米奇：重製版》（Disney Epic Mickey: Rebrushed）· 創造與消融之雙生魔法
+            致敬經典《琳娜的魔法畫筆：重製版》（ Lina's Magic Brush: Rebrushed）· 創造與消融之雙生魔法
           </p>
           <div className="flex items-center gap-4 text-slate-400">
             <button onClick={() => setShowGuide(true)} className="hover:text-slate-200 cursor-pointer">

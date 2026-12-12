@@ -256,7 +256,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                 恭喜通關：{level.title}！
               </h3>
               <p className="text-xs text-slate-300 mb-6 leading-relaxed">
-                你成功突破了本區域的重重考驗！大門已為你敞開，荒廢之國的深處還有更震撼的真相等待著你。
+                你成功突破了本區域的重重考驗！大門已為你敞開，褪色之地的深處還有更震撼的真相等待著你。
               </p>
               <button
                 onClick={() => onChapterComplete(level.id)}

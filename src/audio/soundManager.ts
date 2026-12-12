@@ -1,5 +1,5 @@
 /**
- * Web Audio API procedural sound synthesizer for Epic Mickey: Brush of Wasteland
+ * Web Audio API procedural sound synthesizer for Lina's Magic Brush: Brush of Faded Land
  */
 
 class SoundManager {
@@ -364,7 +364,7 @@ class SoundManager {
     }
   }
 
-  // Procedural Wasteland Ambient Music (Vintage 1930s whimsical Gothic waltz)
+  // Procedural Faded Land Ambient Music (Vintage 1930s whimsical Gothic waltz)
   public startMusic() {
     if (!this.enabled || this.musicPlaying) return;
     this.initContext();

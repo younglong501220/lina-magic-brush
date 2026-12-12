@@ -1,9 +1,6 @@
 import React from 'react';
 import { PlayerStats } from '../types/game';
 import { Sparkles, Trophy, RotateCcw, Heart, Palette, Trash2, Award } from 'lucide-react';
-import bannerShadowBlot from '../assets/images/shadow_blot_wasteland_1790687656440.jpg';
-import bannerEpicMickey from '../assets/images/epic_mickey_banner_1790687630230.jpg';
-import bannerOswald from '../assets/images/oswald_wasteland_portrait_1790687643935.jpg';
 
 interface EndingModalProps {
   isOpen: boolean;
@@ -36,22 +33,22 @@ export const EndingModal: React.FC<EndingModalProps> = ({
     endingKey = 'scrapper';
     title = '【抹滅之道 · 孤寂的肅清者】';
     subtitle = 'The Scrapper\'s Desolation · 溶劑抹除了一切，世界重歸死寂';
-    desc = '米奇揮動強力的溶劑，將影之污斑與擋路的所有障礙消融殆盡。怪物灰飛煙滅，荒廢之國迎來了徹底的平靜。然而，殘破的廢土並未重煥生機。幸運兔奧斯華敬畏而謹慎地注視著你那柄充滿破壞力的畫筆，默默回到了自己的鐘樓高處。';
-    bannerImg = bannerShadowBlot;
+    desc = '琳娜揮動強力的溶劑，將墨影巨怪與擋路的所有障礙消融殆盡。怪物灰飛煙滅，褪色之地迎來了徹底的平靜。然而，殘破的廢土並未重煥生機。老燈匠葛斯敬畏而謹慎地注視著你那柄充滿破壞力的畫筆，默默回到了自己的鐘樓高處。';
+    bannerImg = 'from-emerald-900 via-slate-900 to-slate-950';
     badgeColor = 'text-emerald-400 bg-emerald-950/50 border-emerald-500/40';
   } else if (isBalanced) {
     endingKey = 'balanced';
     title = '【雙生之道 · 命運的調和者】';
     subtitle = 'Master of Two Inks · 創造與抹除，乃卡通藝術的一體兩面';
-    desc = '你深刻體悟到燕席特大師畫筆的真正奧秘：油漆帶來希望與色彩，溶劑則破除腐朽與阻隔。你既修復了道路，也適時抹除了不可逆的墨斑。奧斯華向你點頭致敬，荒廢之國在微妙的平衡中找到了前進的新方向。';
-    bannerImg = bannerEpicMickey;
+    desc = '你深刻體悟到老畫師奧羅畫筆的真正奧秘：油漆帶來希望與色彩，溶劑則破除腐朽與阻隔。你既修復了道路，也適時抹除了不可逆的墨斑。葛斯向你點頭致敬，褪色之地在微妙的平衡中找到了前進的新方向。';
+    bannerImg = 'from-purple-800 via-indigo-900 to-slate-950';
     badgeColor = 'text-purple-400 bg-purple-950/50 border-purple-500/40';
   } else {
     endingKey = 'guardian';
     title = '【救贖之道 · 重煥生機的守護者】';
-    subtitle = 'Guardian of Wasteland · 兄弟重聚，荒廢之國迎來絢麗彩虹！';
-    desc = '米奇始終堅持用油漆修復每一座虛幻橋樑與機關，並感化了狂暴的墨水怪，甚至將影之污斑淨化為璀璨的滿天星辰！荒廢之國重新被賦予生命的光彩。幸運兔奧斯華走上前來，卸下了多年的防備，給了米奇一個真摯的擁抱——被遺忘的兄弟終於在色彩中重逢！';
-    bannerImg = bannerOswald;
+    subtitle = 'Guardian of Faded Land · 燈火重燃，褪色之地迎來絢麗彩虹！';
+    desc = '琳娜始終堅持用油漆修復每一座虛幻橋樑與機關，並感化了狂暴的墨滴怪，甚至將墨影巨怪淨化為璀璨的滿天星辰！褪色之地重新被賦予生命的光彩。老燈匠葛斯走上前來，卸下了多年的防備，給了琳娜一個真摯的擁抱——孤單的老燈匠終於等到了色彩歸來！';
+    bannerImg = 'from-sky-600 via-amber-400 to-rose-500';
     badgeColor = 'text-sky-400 bg-sky-950/50 border-sky-500/40';
   }
 
@@ -64,12 +61,9 @@ export const EndingModal: React.FC<EndingModalProps> = ({
       <div className="bg-slate-900 border-2 border-slate-700 rounded-3xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Cinematic Banner */}
         <div className="relative h-56 sm:h-64 w-full bg-slate-950 overflow-hidden shrink-0">
-          <img
-            src={bannerImg}
-            alt="Ending Cinematic Banner"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover opacity-90 transition-transform duration-700 hover:scale-105"
-          />
+          <div className={`w-full h-full bg-gradient-to-br ${bannerImg} flex items-center justify-center text-7xl opacity-90`}>
+            <span className="drop-shadow-lg">{endingKey === 'guardian' ? '🌈' : endingKey === 'scrapper' ? '🧪' : '🎨'}</span>
+          </div>
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent" />
           
           <div className="absolute bottom-4 left-6 right-6">
@@ -158,7 +152,7 @@ export const EndingModal: React.FC<EndingModalProps> = ({
               onClick={() => onSelectLevel(3)}
               className="px-3.5 py-2 text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
             >
-              再戰影之污斑
+              再戰墨影巨怪
             </button>
           </div>
 

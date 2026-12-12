@@ -19,31 +19,31 @@ interface PinDetail {
 
 const ALL_PINS: PinDetail[] = [
   {
-    id: 'pin_oswald_remote',
-    title: '幸運兔奧斯華的遙控器',
+    id: 'pin_lamplighter_key',
+    title: '老燈匠葛斯的遙控器',
     chapter: '第一章：荒廢小鎮之街',
     rarity: 'Rare 稀有',
     icon: '🎮',
-    lore: '在米奇誕生之前，奧斯華曾是華特最受喜愛的長子。被世人遺忘的他來到這座廢土世界，用這台發條遙控器接通了整座王國的電路與心跳。',
+    lore: '在琳娜誕生之前，葛斯曾是華特最受喜愛的長子。被世人遺忘的他來到這座廢土世界，用這台發條遙控器接通了整座王國的電路與心跳。',
     hint: '位於小鎮中段高空的浮石平台上，需要用油漆噴塗隱形石階才能攀登上去。',
   },
   {
-    id: 'pin_steamboat_whistle',
-    title: '蒸汽船威利的金色汽笛',
+    id: 'pin_gramophone_needle',
+    title: '老式唱片的金色汽笛',
     chapter: '第二章：顛倒鐘樓與瘋狂齒輪',
     rarity: 'Rare 稀有',
     icon: '🚢',
-    lore: '1928年劃時代的第一部有聲卡通《汽船威利號》上的招牌汽笛。當蒸氣鳴響時，黑白膠捲裡的歡笑聲彷彿仍在荒廢之國的天空迴盪。',
+    lore: '1928年劃時代的第第一張彩色畫作《老式留聲機》上的招牌汽笛。當蒸氣鳴響時，黑白膠捲裡的歡笑聲彷彿仍在褪色之地的天空迴盪。',
     hint: '藏在巨大鐘樓機關頂部的隱藏雲端通道，需躍過移動的旋轉齒輪才能獲取。',
   },
   {
     id: 'pin_yen_sid_hat',
-    title: '魔法師燕席特的尖頂星月帽',
+    title: '老畫師奧羅的尖頂星月帽',
     chapter: '第三章：暗黑美感城堡',
     rarity: 'Legendary 傳奇',
     icon: '🧙‍♂️',
-    lore: '魔法師燕席特在工作室裡所戴的尖頂法冠。正是因為米奇戴上它把玩魔法畫筆，才無意間創造了影之污斑與這座荒廢之國。它見證了創造與責任的起點。',
-    hint: '位於暗黑美感城堡中央聖壇的最高點，在與影之污斑交戰時攀上純淨聖壇拾取。',
+    lore: '老畫師奧羅在工作室裡所戴的尖頂法冠。正是因為琳娜戴上它把玩魔法畫筆，才無意間創造了墨影巨怪與這座褪色之地。它見證了創造與責任的起點。',
+    hint: '位於暗黑美感城堡中央聖壇的最高點，在與墨影巨怪交戰時攀上純淨聖壇拾取。',
   },
 ];
 
@@ -62,7 +62,7 @@ export const PinsModal: React.FC<PinsModalProps> = ({
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-amber-400" />
             <h3 className="text-lg font-bold text-slate-100">
-              荒廢之國古董徽章收藏庫 (Pin Gallery)
+              褪色之地古董徽章收藏庫 (Pin Gallery)
             </h3>
           </div>
           <button
@@ -76,7 +76,7 @@ export const PinsModal: React.FC<PinsModalProps> = ({
         {/* Content */}
         <div className="p-6 overflow-y-auto space-y-4">
           <p className="text-xs text-slate-400 leading-relaxed">
-            荒廢之國散落著承載往昔卡通光輝的稀有珍品徽章。在冒險探索中尋找隱蔽路徑，利用油漆鋪路將它們全數珍藏！
+            褪色之地散落著承載往昔色彩光輝的稀有珍品徽章。在冒險探索中尋找隱蔽路徑，利用油漆鋪路將它們全數珍藏！
             （已收集：{collectedPinIds.length} / {ALL_PINS.length}）
           </p>
 

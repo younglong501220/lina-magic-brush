@@ -15,7 +15,7 @@ export const LEVELS: LevelData[] = [
         id: 'd1_intro',
         speaker: '小精靈格斯 (Gus)',
         avatar: '🧚‍♂️',
-        text: '米奇！歡迎來到被遺忘的「荒廢之國」。手握燕席特的神奇畫筆，按【滑鼠左鍵/J】噴灑油漆修復世界，按【滑鼠右鍵/K】噴灑溶劑消融阻礙！',
+        text: '琳娜！歡迎來到被遺忘的「褪色之地」。手握奧羅的神奇畫筆，按【滑鼠左鍵/J】噴灑油漆修復世界，按【滑鼠右鍵/K】噴灑溶劑消融阻礙！',
         triggerX: 80,
       },
       {
@@ -29,7 +29,7 @@ export const LEVELS: LevelData[] = [
         id: 'd1_enemy',
         speaker: '小精靈格斯 (Gus)',
         avatar: '🧚‍♂️',
-        text: '注意！前方的墨水怪（Blotling）！用油漆可以將牠淨化感化為友善同伴；若用溶劑則會將牠徹底抹除。你的每一次選擇都將決定荒廢之國的命運！',
+        text: '注意！前方的墨滴怪（Inkling）！用油漆可以將牠淨化感化為友善同伴；若用溶劑則會將牠徹底抹除。你的每一次選擇都將決定褪色之地的命運！',
         triggerX: 980,
       },
       {
@@ -43,15 +43,15 @@ export const LEVELS: LevelData[] = [
         id: 'd1_end',
         speaker: '小精靈格斯 (Gus)',
         avatar: '🧚‍♂️',
-        text: '前面就是前往顛倒鐘樓的通道了！快踏上奧斯華的領地大門！',
+        text: '前面就是前往顛倒鐘樓的通道了！快踏上葛斯的領地大門！',
         triggerX: 1950,
       }
     ],
     pins: [
       {
-        id: 'pin_oswald_remote',
-        title: '奧斯華的遙控器',
-        description: '幸運兔奧斯華用來操控荒廢之國電力的神祕遙控裝置。象徵被遺忘長子的最初執念。',
+        id: 'pin_lamplighter_key',
+        title: '葛斯的遙控器',
+        description: '老燈匠葛斯用來操控褪色之地電力的神祕遙控裝置。象徵被遺忘長子的最初執念。',
         icon: '🎮',
         rarity: 'Rare',
         x: 1315,
@@ -139,7 +139,7 @@ export const LEVELS: LevelData[] = [
       // 中繼矮階梯（方便輕鬆跳上中層高台）
       { id: 'p_step_mid_1', type: 'solid', x: 990, y: 385, w: 75, h: 55, color: '#475569', label: '石階台階' },
 
-      // 高處平台（藏有奧斯華遙控器徽章）
+      // 高處平台（藏有老燈匠鑰匙徽章）
       { id: 'p_high_1', type: 'solid', x: 1070, y: 330, w: 140, h: 22, color: '#475569' },
       { id: 'p_high_paint', type: 'paintable', x: 1240, y: 260, w: 150, h: 20, progress: 0, label: '高空浮石（需油漆）' },
 
@@ -187,15 +187,15 @@ export const LEVELS: LevelData[] = [
         id: 'd2_spin',
         speaker: '小精靈格斯 (Gus)',
         avatar: '🧚‍♂️',
-        text: '別忘了你的【迴旋攻擊】（按空白鍵/E/Shift），可以擊飛墨水怪噴出的墨滴並打破易碎寶箱！',
+        text: '別忘了你的【迴旋攻擊】（按空白鍵/E/Shift），可以擊飛墨滴怪噴出的墨滴並打破易碎寶箱！',
         triggerX: 1180,
       }
     ],
     pins: [
       {
-        id: 'pin_steamboat_whistle',
-        title: '蒸汽船威利的金色汽笛',
-        description: '1928年第一部有聲卡通《汽船威利號》上的金色汽笛，蘊含著歡笑與旋律的古董寶物。',
+        id: 'pin_gramophone_needle',
+        title: '老式唱片的金色汽笛',
+        description: '1928年第第一張彩色畫作《老式留聲機》上的金色汽笛，蘊含著歡笑與旋律的古董寶物。',
         icon: '🚢',
         rarity: 'Rare',
         x: 1420,
@@ -282,7 +282,7 @@ export const LEVELS: LevelData[] = [
       // 水平移動平台
       { id: 'p2_mov_2', type: 'moving', x: 1080, y: 270, w: 120, h: 22, color: '#475569', vx: 1.5, minX: 1060, maxX: 1280 },
 
-      // 隱藏高台（汽船威利號汽笛）
+      // 隱藏高台（老式留聲機汽笛）
       { id: 'p2_secret_paint', type: 'paintable', x: 1360, y: 180, w: 140, h: 20, progress: 0, label: '雲端秘徑' },
 
       // 中間安全平台
@@ -303,8 +303,8 @@ export const LEVELS: LevelData[] = [
   },
   {
     id: 3,
-    title: '第三章：暗黑美感城堡與影之污斑',
-    subtitle: 'Dark Beauty Castle & The Shadow Blot · 終極決戰與荒廢之國的宿命',
+    title: '第三章：暗黑美感城堡與墨影巨怪',
+    subtitle: 'Dark Beauty Castle & The Ink Shade · 終極決戰與褪色之地的宿命',
     width: 1400,
     height: 520,
     startX: 80,
@@ -315,22 +315,22 @@ export const LEVELS: LevelData[] = [
         id: 'd3_intro',
         speaker: '小精靈格斯 (Gus)',
         avatar: '🧚‍♂️',
-        text: '那就是…「影之污斑」（The Shadow Blot）！正是因為當年米奇無意間灑翻的墨水與溶劑而誕生的巨型夢魘！',
+        text: '那就是…「墨影巨怪」（The Ink Shade）！正是因為當年琳娜無意間灑翻的墨水與溶劑而誕生的巨型夢魘！',
         triggerX: 90,
       },
       {
         id: 'd3_choice',
         speaker: '小精靈格斯 (Gus)',
         avatar: '🧚‍♂️',
-        text: '米奇，這是最後的抉擇！你可以用【溶劑】徹底消滅污斑，讓一切毀滅；亦或是用【油漆】灌注它的心靈核心，感化淨化這個悲劇的造物！',
+        text: '琳娜，這是最後的抉擇！你可以用【溶劑】徹底消滅墨影，讓一切毀滅；亦或是用【油漆】灌注它的心靈核心，感化淨化這個悲劇的造物！',
         triggerX: 250,
       }
     ],
     pins: [
       {
         id: 'pin_yen_sid_hat',
-        title: '魔法師燕席特的尖頂帽',
-        description: '偉大巫師燕席特的星月法冠。記載著無盡的創造力與墨水魔法之始源。',
+        title: '老畫師奧羅的尖頂帽',
+        description: '偉大巫師奧羅的星月法冠。記載著無盡的創造力與墨水魔法之始源。',
         icon: '🧙‍♂️',
         rarity: 'Legendary',
         x: 680,
@@ -382,7 +382,7 @@ export const LEVELS: LevelData[] = [
       }
     ],
     boss: {
-      name: '影之污斑 (The Shadow Blot)',
+      name: '墨影巨怪 (The Ink Shade)',
       hp: 100,
       maxHp: 100,
       paintPurified: 0,
@@ -411,7 +411,7 @@ export const LEVELS: LevelData[] = [
       { id: 'p3_sacred', type: 'paintable', x: 620, y: 180, w: 160, h: 22, progress: 0, label: '純淨墨水聖壇' },
 
       // 終點光環（當Boss淨化或消滅時啟用）
-      { id: 'p3_destiny_gate', type: 'goal', x: 650, y: 330, w: 100, h: 110, label: '荒廢之國命運核心' },
+      { id: 'p3_destiny_gate', type: 'goal', x: 650, y: 330, w: 100, h: 110, label: '褪色之地命運核心' },
     ]
   }
 ];

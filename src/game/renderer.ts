@@ -1,4 +1,4 @@
-import { GameEngine, MickeyState } from './engine';
+import { GameEngine, PainterState } from './engine';
 import { BossState, CollectiblePin, Enemy, PickupItem, Platform } from '../types/game';
 
 export class GameRenderer {
@@ -19,7 +19,7 @@ export class GameRenderer {
 
   public render(engine: GameEngine) {
     const { ctx, width, height } = this;
-    const { cameraX, cameraY, level, mickey, particles, boss } = engine;
+    const { cameraX, cameraY, level, lina, particles, boss } = engine;
 
     ctx.clearRect(0, 0, width, height);
 
@@ -46,8 +46,8 @@ export class GameRenderer {
       this.drawBoss(boss);
     }
 
-    // 7. Draw Mickey Mouse
-    this.drawMickey(mickey);
+    // 7. Draw Lina
+    this.drawPainter(lina);
 
     // 8. Draw Particles (Paint & Thinner droplets)
     this.drawParticles(particles);
@@ -55,10 +55,10 @@ export class GameRenderer {
     ctx.restore();
 
     // 9. Draw Brush Crosshair & Aim Line
-    this.drawCrosshair(mickey, cameraX, cameraY);
+    this.drawCrosshair(lina, cameraX, cameraY);
   }
 
-  // Parallax Gothic Wasteland Background
+  // Parallax Gothic Faded Land Background
   private drawBackground(cameraX: number, cameraY: number, ambientTone: string, levelId: number) {
     const { ctx, width, height } = this;
 
@@ -249,7 +249,7 @@ export class GameRenderer {
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 11px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('奧斯華的', p.x + p.w / 2, p.y + 45);
+      ctx.fillText('葛斯的', p.x + p.w / 2, p.y + 45);
       ctx.fillText('命運之門', p.x + p.w / 2, p.y + 65);
       ctx.restore();
     }
@@ -335,7 +335,7 @@ export class GameRenderer {
     ctx.restore();
   }
 
-  // Draw Enemies (Blotlings)
+  // Draw Enemies (Inklings)
   private drawEnemy(en: Enemy) {
     if (en.state === 'dead') return;
     const { ctx } = this;
@@ -345,7 +345,7 @@ export class GameRenderer {
     const cy = en.y + en.h / 2;
 
     if (en.state === 'friend') {
-      // Purified Friendly Blotling: Sparkly Cyan, cheerful smiling eyes
+      // Purified Friendly Inkling: Sparkly Cyan, cheerful smiling eyes
       ctx.shadowColor = '#38bdf8';
       ctx.shadowBlur = 12;
       ctx.fillStyle = '#38bdf8';
@@ -371,7 +371,7 @@ export class GameRenderer {
       ctx.font = '11px sans-serif';
       ctx.fillText('💙', cx - 5, en.y - 8);
     } else {
-      // Hostile Blotling: dripping black ink, angry glowing red eyes
+      // Hostile Inkling: dripping black ink, angry glowing red eyes
       ctx.shadowColor = '#ef4444';
       ctx.shadowBlur = 8;
       ctx.fillStyle = '#18181b';
@@ -418,7 +418,7 @@ export class GameRenderer {
     ctx.restore();
   }
 
-  // Draw Boss (The Shadow Blot)
+  // Draw Boss (The Ink Shade)
   private drawBoss(boss: BossState) {
     const { ctx } = this;
     const bodyX = 700;
@@ -474,7 +474,7 @@ export class GameRenderer {
       ctx.arc(bodyX + 40, bodyY - 10, 16, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      // Glowing sinister yellow Blot eyes
+      // Glowing sinister yellow Ink Shade eyes
       ctx.fillStyle = '#facc15';
       ctx.beginPath();
       ctx.ellipse(bodyX - 45, bodyY - 10, 20, 12, -0.2, 0, Math.PI * 2);
@@ -506,17 +506,17 @@ export class GameRenderer {
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 11px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('影之污斑 (THE SHADOW BLOT)', bodyX, 15);
+    ctx.fillText('墨影巨怪 (THE INK SHADE)', bodyX, 15);
     ctx.fillText(`【油漆感化】 ${Math.round(boss.paintPurified)}%`, bodyX - 80, 47);
     ctx.fillText(`【溶劑毀滅】 ${Math.round(boss.thinnerDamaged)}%`, bodyX + 80, 47);
 
     ctx.restore();
   }
 
-  // Draw Mickey Mouse
-  private drawMickey(mickey: MickeyState) {
+  // Draw Lina the painter
+  private drawPainter(lina: PainterState) {
     const { ctx } = this;
-    const { x, y, width, height, facing, isSpinning, invulnerableTimer, walkFrame } = mickey;
+    const { x, y, width, height, facing, isSpinning, invulnerableTimer, walkFrame } = lina;
 
     // Invulnerability blink
     if (invulnerableTimer > 0 && Math.floor(invulnerableTimer / 4) % 2 === 0) {
@@ -545,55 +545,62 @@ export class GameRenderer {
     ctx.scale(facing, 1);
     ctx.translate(-cx, -cy);
 
-    // 1. Red Shorts
-    ctx.fillStyle = '#ef4444';
-    ctx.fillRect(x + 4, y + 20, 20, 15);
-
-    // Iconic White Oval Buttons
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.ellipse(x + 9, y + 26, 2.5, 3.5, 0, 0, Math.PI * 2);
-    ctx.ellipse(x + 19, y + 26, 2.5, 3.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 2. Yellow Shoes with walk cycle bounce
+    // Lina the young painter (original): teal smock, paint-splattered apron, green beret, brown bob hair
     const walkBob = Math.sin(walkFrame) * 4;
+
+    // Boots
+    ctx.fillStyle = '#7c2d12';
+    ctx.fillRect(x + 6, y + 35 + (facing === 1 ? walkBob : -walkBob), 8, 7);
+    ctx.fillRect(x + 15, y + 35 + (facing === 1 ? -walkBob : walkBob), 8, 7);
+
+    // Smock (A-line)
+    ctx.fillStyle = '#0d9488';
+    ctx.beginPath();
+    ctx.moveTo(x + 8, y + 18);
+    ctx.lineTo(x + 20, y + 18);
+    ctx.lineTo(x + 25, y + 36);
+    ctx.lineTo(x + 3, y + 36);
+    ctx.closePath();
+    ctx.fill();
+    // Apron with paint splatters
+    ctx.fillStyle = '#fef3c7';
+    ctx.fillRect(x + 9, y + 22, 11, 13);
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(x + 11, y + 25, 2, 2);
+    ctx.fillStyle = '#3b82f6';
+    ctx.fillRect(x + 16, y + 28, 2, 2);
     ctx.fillStyle = '#eab308';
-    ctx.fillRect(x + 2, y + 35 + (facing === 1 ? walkBob : -walkBob), 11, 7);
-    ctx.fillRect(x + 15, y + 35 + (facing === 1 ? -walkBob : walkBob), 11, 7);
+    ctx.fillRect(x + 12, y + 31, 2, 2);
 
-    // 3. Black Torso & Neck
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(x + 7, y + 14, 14, 8);
-
-    // 4. Round Mickey Head
+    // Bob hair (back)
+    ctx.fillStyle = '#78350f';
     ctx.beginPath();
-    ctx.arc(x + 14, y + 11, 10, 0, Math.PI * 2);
+    ctx.arc(x + 13, y + 11, 10, 0, Math.PI * 2);
     ctx.fill();
 
-    // 5. Classic Big Round Ears
+    // Face
+    ctx.fillStyle = '#fde2c8';
     ctx.beginPath();
-    ctx.arc(x + 5, y + 3, 6, 0, Math.PI * 2);
-    ctx.arc(x + 23, y + 3, 6, 0, Math.PI * 2);
+    ctx.ellipse(x + 16, y + 12, 7, 7.5, 0, 0, Math.PI * 2);
     ctx.fill();
+    // Fringe
+    ctx.fillStyle = '#78350f';
+    ctx.fillRect(x + 9, y + 4, 14, 4);
 
-    // 6. Face Snout & 1930s Pie Eyes
-    ctx.fillStyle = '#fce7f3'; // Vintage cartoon skin tone
+    // Eye + blush
+    ctx.fillStyle = '#1c1917';
     ctx.beginPath();
-    ctx.ellipse(x + 17, y + 12, 6, 5, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 19, y + 11, 1.4, 2.2, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = '#fb7185';
+    ctx.fillRect(x + 18, y + 15, 3, 1.5);
 
-    // Black nose
-    ctx.fillStyle = '#0f172a';
+    // Green beret with stem
+    ctx.fillStyle = '#16a34a';
     ctx.beginPath();
-    ctx.ellipse(x + 22, y + 11, 2.5, 2, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 12, y + 3, 10, 4, -0.15, 0, Math.PI * 2);
     ctx.fill();
-
-    // Eye
-    ctx.fillStyle = '#0f172a';
-    ctx.beginPath();
-    ctx.ellipse(x + 16, y + 9, 1.8, 3, 0, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillRect(x + 11, y - 3, 2, 3);
 
     // 7. Magic Paint Brush in Hand
     ctx.save();
@@ -601,7 +608,7 @@ export class GameRenderer {
     const brushStartY = y + 16;
     ctx.translate(brushStartX, brushStartY);
     // Orient brush according to aim angle
-    const localAngle = facing === 1 ? mickey.aimAngle : Math.PI - mickey.aimAngle;
+    const localAngle = facing === 1 ? lina.aimAngle : Math.PI - lina.aimAngle;
     ctx.rotate(localAngle);
 
     // Brush handle (wooden brown)
@@ -658,10 +665,10 @@ export class GameRenderer {
   }
 
   // Draw Crosshair on screen
-  private drawCrosshair(mickey: MickeyState, cameraX: number, cameraY: number) {
+  private drawCrosshair(lina: PainterState, cameraX: number, cameraY: number) {
     const { ctx } = this;
-    const screenMickeyX = mickey.x - cameraX + mickey.width / 2;
-    const screenMickeyY = mickey.y - cameraY + 16;
+    const screenLinaX = lina.x - cameraX + lina.width / 2;
+    const screenLinaY = lina.y - cameraY + 16;
 
     // Laser / splatter guide line
     ctx.save();
@@ -669,10 +676,10 @@ export class GameRenderer {
     ctx.setLineDash([4, 4]);
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(screenMickeyX, screenMickeyY);
+    ctx.moveTo(screenLinaX, screenLinaY);
     ctx.lineTo(
-      screenMickeyX + Math.cos(mickey.aimAngle) * 70,
-      screenMickeyY + Math.sin(mickey.aimAngle) * 70
+      screenLinaX + Math.cos(lina.aimAngle) * 70,
+      screenLinaY + Math.sin(lina.aimAngle) * 70
     );
     ctx.stroke();
     ctx.restore();

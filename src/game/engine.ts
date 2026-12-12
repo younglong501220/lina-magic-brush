@@ -1,7 +1,7 @@
 import { AmmoType, BossState, CollectiblePin, Dialogue, Enemy, LevelData, Particle, PickupItem, Platform, PlayerStats } from '../types/game';
 import { soundManager } from '../audio/soundManager';
 
-export interface MickeyState {
+export interface PainterState {
   x: number;
   y: number;
   width: number;
@@ -27,7 +27,7 @@ export interface MickeyState {
 
 export class GameEngine {
   public level: LevelData;
-  public mickey: MickeyState;
+  public lina: PainterState;
   public stats: PlayerStats;
   public particles: Particle[] = [];
   public currentDialogue: Dialogue | null = null;
@@ -60,7 +60,7 @@ export class GameEngine {
       pinsCollected: [],
     };
 
-    this.mickey = {
+    this.lina = {
       x: this.level.startX,
       y: this.level.startY,
       width: 28,
@@ -91,91 +91,91 @@ export class GameEngine {
     // Movement horizontal
     let moving = false;
     if (keys['KeyA'] || keys['ArrowLeft']) {
-      this.mickey.vx = -this.mickey.speed;
-      this.mickey.facing = -1;
+      this.lina.vx = -this.lina.speed;
+      this.lina.facing = -1;
       moving = true;
     } else if (keys['KeyD'] || keys['ArrowRight']) {
-      this.mickey.vx = this.mickey.speed;
-      this.mickey.facing = 1;
+      this.lina.vx = this.lina.speed;
+      this.lina.facing = 1;
       moving = true;
     } else {
-      this.mickey.vx *= 0.72;
-      if (Math.abs(this.mickey.vx) < 0.1) this.mickey.vx = 0;
+      this.lina.vx *= 0.72;
+      if (Math.abs(this.lina.vx) < 0.1) this.lina.vx = 0;
     }
 
     if (moving) {
-      this.mickey.walkFrame += 0.25;
+      this.lina.walkFrame += 0.25;
     }
 
     // Jump detection with edge trigger & Double Jump
     const jumpKeyDown = !!(keys['KeyW'] || keys['Space'] || keys['ArrowUp']);
-    const jumpJustPressed = jumpKeyDown && !this.mickey.jumpPressedPrev;
-    this.mickey.jumpPressedPrev = jumpKeyDown;
+    const jumpJustPressed = jumpKeyDown && !this.lina.jumpPressedPrev;
+    this.lina.jumpPressedPrev = jumpKeyDown;
 
     // Coyote timer decrement when falling off edges
-    if (!this.mickey.grounded && this.mickey.coyoteTimer > 0) {
-      this.mickey.coyoteTimer--;
+    if (!this.lina.grounded && this.lina.coyoteTimer > 0) {
+      this.lina.coyoteTimer--;
     }
 
     if (jumpJustPressed) {
-      if (this.mickey.grounded || this.mickey.coyoteTimer > 0) {
+      if (this.lina.grounded || this.lina.coyoteTimer > 0) {
         // First Jump (from ground or during coyote grace period)
-        this.mickey.vy = this.mickey.jumpForce;
-        this.mickey.grounded = false;
-        this.mickey.coyoteTimer = 0;
-        this.mickey.jumpsLeft = 1;
+        this.lina.vy = this.lina.jumpForce;
+        this.lina.grounded = false;
+        this.lina.coyoteTimer = 0;
+        this.lina.jumpsLeft = 1;
         soundManager.playJump();
-        this.createJumpPuff(this.mickey.x + this.mickey.width / 2, this.mickey.y + this.mickey.height);
-      } else if (this.mickey.jumpsLeft > 0) {
+        this.createJumpPuff(this.lina.x + this.lina.width / 2, this.lina.y + this.lina.height);
+      } else if (this.lina.jumpsLeft > 0) {
         // Double Jump in mid-air!
-        this.mickey.vy = -10.2;
-        this.mickey.jumpsLeft--;
+        this.lina.vy = -10.2;
+        this.lina.jumpsLeft--;
         soundManager.playDoubleJump();
-        this.createDoubleJumpRing(this.mickey.x + this.mickey.width / 2, this.mickey.y + this.mickey.height);
+        this.createDoubleJumpRing(this.lina.x + this.lina.width / 2, this.lina.y + this.lina.height);
       }
     }
 
     // Spin Attack (KeyE or ShiftLeft or ShiftRight) with edge trigger & Mid-air flutter boost
     const spinKeyDown = !!(keys['KeyE'] || keys['ShiftLeft'] || keys['ShiftRight']);
-    const spinJustPressed = spinKeyDown && !this.mickey.spinPressedPrev;
-    this.mickey.spinPressedPrev = spinKeyDown;
+    const spinJustPressed = spinKeyDown && !this.lina.spinPressedPrev;
+    this.lina.spinPressedPrev = spinKeyDown;
 
-    if (spinJustPressed && !this.mickey.isSpinning) {
-      this.mickey.isSpinning = true;
-      this.mickey.spinTimer = 18; // frames
+    if (spinJustPressed && !this.lina.isSpinning) {
+      this.lina.isSpinning = true;
+      this.lina.spinTimer = 18; // frames
       soundManager.playSpinAttack();
-      this.createSpinBurst(this.mickey.x + this.mickey.width / 2, this.mickey.y + this.mickey.height / 2);
+      this.createSpinBurst(this.lina.x + this.lina.width / 2, this.lina.y + this.lina.height / 2);
 
-      // Epic Mickey aerial spin boost / flutter
-      if (!this.mickey.grounded && !this.mickey.hasAirSpun) {
-        this.mickey.vy = Math.min(this.mickey.vy, -4.2);
-        this.mickey.hasAirSpun = true;
+      // Lina's Magic Brush aerial spin boost / flutter
+      if (!this.lina.grounded && !this.lina.hasAirSpun) {
+        this.lina.vy = Math.min(this.lina.vy, -4.2);
+        this.lina.hasAirSpun = true;
       }
     }
 
-    if (this.mickey.isSpinning) {
-      this.mickey.spinTimer--;
-      if (this.mickey.spinTimer <= 0) {
-        this.mickey.isSpinning = false;
+    if (this.lina.isSpinning) {
+      this.lina.spinTimer--;
+      if (this.lina.spinTimer <= 0) {
+        this.lina.isSpinning = false;
       }
     }
 
-    if (this.mickey.invulnerableTimer > 0) {
-      this.mickey.invulnerableTimer--;
+    if (this.lina.invulnerableTimer > 0) {
+      this.lina.invulnerableTimer--;
     }
 
     // Gravity: Floatier while spinning in mid-air
-    const effectiveGravity = this.mickey.isSpinning ? 0.22 : 0.44;
-    this.mickey.vy += effectiveGravity;
-    if (this.mickey.vy > 12) this.mickey.vy = 12;
+    const effectiveGravity = this.lina.isSpinning ? 0.22 : 0.44;
+    this.lina.vy += effectiveGravity;
+    if (this.lina.vy > 12) this.lina.vy = 12;
 
-    this.mickey.x += this.mickey.vx;
-    this.mickey.y += this.mickey.vy;
+    this.lina.x += this.lina.vx;
+    this.lina.y += this.lina.vy;
 
     // Calculate aiming angle
-    const screenMickeyX = this.mickey.x - this.cameraX + this.mickey.width / 2;
-    const screenMickeyY = this.mickey.y - this.cameraY + 16;
-    this.mickey.aimAngle = Math.atan2(mouse.y - screenMickeyY, mouse.x - screenMickeyX);
+    const screenLinaX = this.lina.x - this.cameraX + this.lina.width / 2;
+    const screenLinaY = this.lina.y - this.cameraY + 16;
+    this.lina.aimAngle = Math.atan2(mouse.y - screenLinaY, mouse.x - screenLinaX);
 
     // Shooting Paint / Thinner (Mouse or keyboard J/K)
     const shootingPaint = (mouse.left || keys['KeyJ']) && this.stats.paint > 0;
@@ -223,22 +223,22 @@ export class GameEngine {
     this.updateCamera();
 
     // Death / Abyss check
-    if (this.mickey.y > this.level.height + 60) {
+    if (this.lina.y > this.level.height + 60) {
       this.takeDamage(1);
-      this.mickey.x = Math.max(40, this.mickey.x - 180);
-      this.mickey.y = this.level.startY;
-      this.mickey.vy = 0;
-      this.mickey.vx = 0;
+      this.lina.x = Math.max(40, this.lina.x - 180);
+      this.lina.y = this.level.startY;
+      this.lina.vy = 0;
+      this.lina.vx = 0;
     }
   }
 
   // Shoot paint or thinner stream
   private shoot(type: AmmoType) {
-    const startX = this.mickey.x + this.mickey.width / 2;
-    const startY = this.mickey.y + 14;
+    const startX = this.lina.x + this.lina.width / 2;
+    const startY = this.lina.y + 14;
     const speed = 8.5 + Math.random() * 2.5;
     const spread = (Math.random() - 0.5) * 0.18;
-    const angle = this.mickey.aimAngle + spread;
+    const angle = this.lina.aimAngle + spread;
 
     this.particles.push({
       id: this.particleIdCounter++,
@@ -276,7 +276,7 @@ export class GameEngine {
 
   // Handle world collisions
   private handleCollisions() {
-    this.mickey.grounded = false;
+    this.lina.grounded = false;
 
     for (const obj of this.level.platforms) {
       let isSolid = false;
@@ -286,39 +286,39 @@ export class GameEngine {
 
       if (isSolid) {
         // Vertical check
-        if (this.mickey.x + this.mickey.width > obj.x + 3 && this.mickey.x < obj.x + obj.w - 3) {
+        if (this.lina.x + this.lina.width > obj.x + 3 && this.lina.x < obj.x + obj.w - 3) {
           // Landing on top
-          if (this.mickey.y + this.mickey.height >= obj.y &&
-              this.mickey.y + this.mickey.height <= obj.y + 18 &&
-              this.mickey.vy >= 0) {
-            this.mickey.y = obj.y - this.mickey.height;
-            this.mickey.vy = 0;
-            this.mickey.grounded = true;
-            this.mickey.jumpsLeft = 2;
-            this.mickey.coyoteTimer = 8;
-            this.mickey.hasAirSpun = false;
+          if (this.lina.y + this.lina.height >= obj.y &&
+              this.lina.y + this.lina.height <= obj.y + 18 &&
+              this.lina.vy >= 0) {
+            this.lina.y = obj.y - this.lina.height;
+            this.lina.vy = 0;
+            this.lina.grounded = true;
+            this.lina.jumpsLeft = 2;
+            this.lina.coyoteTimer = 8;
+            this.lina.hasAirSpun = false;
 
             // Carry with moving platform
             if (obj.type === 'moving') {
-              if (obj.vx) this.mickey.x += obj.vx;
+              if (obj.vx) this.lina.x += obj.vx;
             }
           }
           // Hitting head on bottom
-          else if (this.mickey.y <= obj.y + obj.h && this.mickey.y >= obj.y + obj.h - 14 && this.mickey.vy < 0) {
-            this.mickey.y = obj.y + obj.h;
-            this.mickey.vy = 0;
+          else if (this.lina.y <= obj.y + obj.h && this.lina.y >= obj.y + obj.h - 14 && this.lina.vy < 0) {
+            this.lina.y = obj.y + obj.h;
+            this.lina.vy = 0;
           }
         }
 
         // Side horizontal collisions (especially for thinnable walls)
         if (obj.type === 'thinnable' || obj.h > 40) {
-          if (this.mickey.y + this.mickey.height > obj.y + 6 && this.mickey.y < obj.y + obj.h - 6) {
-            if (this.mickey.x + this.mickey.width >= obj.x && this.mickey.x < obj.x + 12) {
-              this.mickey.x = obj.x - this.mickey.width;
-              this.mickey.vx = 0;
-            } else if (this.mickey.x <= obj.x + obj.w && this.mickey.x > obj.x + obj.w - 12) {
-              this.mickey.x = obj.x + obj.w;
-              this.mickey.vx = 0;
+          if (this.lina.y + this.lina.height > obj.y + 6 && this.lina.y < obj.y + obj.h - 6) {
+            if (this.lina.x + this.lina.width >= obj.x && this.lina.x < obj.x + 12) {
+              this.lina.x = obj.x - this.lina.width;
+              this.lina.vx = 0;
+            } else if (this.lina.x <= obj.x + obj.w && this.lina.x > obj.x + obj.w - 12) {
+              this.lina.x = obj.x + obj.w;
+              this.lina.vx = 0;
             }
           }
         }
@@ -329,9 +329,9 @@ export class GameEngine {
         // In boss level, only open when boss is purified or thinner destroyed
         const canFinishBoss = !this.boss || this.boss.hp <= 0 || this.boss.paintPurified >= 100 || this.boss.thinnerDamaged >= 100;
         if (canFinishBoss &&
-            this.mickey.x + this.mickey.width > obj.x &&
-            this.mickey.x < obj.x + obj.w &&
-            this.mickey.y + this.mickey.height > obj.y) {
+            this.lina.x + this.lina.width > obj.x &&
+            this.lina.x < obj.x + obj.w &&
+            this.lina.y + this.lina.height > obj.y) {
           this.isCompleted = true;
           soundManager.playVictoryFanfare();
         }
@@ -484,7 +484,7 @@ export class GameEngine {
       id: 'd_boss_purified',
       speaker: '小精靈格斯 (Gus)',
       avatar: '🧚‍♂️',
-      text: '奇蹟發生了！你用純淨的油漆與善意感化了「影之污斑」！它的黑暗化作滿天星辰，荒廢之國正在重新萌發色彩！',
+      text: '奇蹟發生了！你用純淨的油漆與善意感化了「墨影巨怪」！它的黑暗化作滿天星辰，褪色之地正在重新萌發色彩！',
     };
   }
 
@@ -496,7 +496,7 @@ export class GameEngine {
       id: 'd_boss_erased',
       speaker: '小精靈格斯 (Gus)',
       avatar: '🧚‍♂️',
-      text: '「影之污斑」在強力溶劑下徹底蒸發瓦解了…荒廢之國的夢魘已經終結，但四周的世界也變得更加孤寂殘破…',
+      text: '「墨影巨怪」在強力溶劑下徹底蒸發瓦解了…褪色之地的夢魘已經終結，但四周的世界也變得更加孤寂殘破…',
     };
   }
 
@@ -515,25 +515,25 @@ export class GameEngine {
           en.dir = -1;
         }
 
-        // Contact with Mickey
-        const mCenterX = this.mickey.x + this.mickey.width / 2;
-        const mCenterY = this.mickey.y + this.mickey.height / 2;
+        // Contact with Lina
+        const mCenterX = this.lina.x + this.lina.width / 2;
+        const mCenterY = this.lina.y + this.lina.height / 2;
         const enCenterX = en.x + en.w / 2;
         const enCenterY = en.y + en.h / 2;
 
         const dist = Math.hypot(mCenterX - enCenterX, mCenterY - enCenterY);
         if (dist < 32) {
-          // If Mickey is spin attacking
-          if (this.mickey.isSpinning) {
+          // If Lina is spin attacking
+          if (this.lina.isSpinning) {
             // Push enemy back and stun
             en.x += (enCenterX > mCenterX ? 40 : -40);
             en.paintMeter += 15;
             this.createImpactSplash(enCenterX, enCenterY, '#38bdf8');
-          } else if (this.mickey.invulnerableTimer <= 0) {
+          } else if (this.lina.invulnerableTimer <= 0) {
             // Take damage
             this.takeDamage(1);
-            this.mickey.vx = en.dir * 6;
-            this.mickey.vy = -5;
+            this.lina.vx = en.dir * 6;
+            this.lina.vy = -5;
           }
         }
       } else if (en.state === 'friend') {
@@ -560,11 +560,11 @@ export class GameEngine {
           soundManager.playBossAttack();
           this.createJumpPuff(t.x + t.w / 2, 440);
 
-          // Check if Mickey is squashed under tentacle
-          if (this.mickey.x + this.mickey.width > t.x &&
-              this.mickey.x < t.x + t.w &&
-              this.mickey.y + this.mickey.height >= 400 &&
-              this.mickey.invulnerableTimer <= 0) {
+          // Check if Lina is squashed under tentacle
+          if (this.lina.x + this.lina.width > t.x &&
+              this.lina.x < t.x + t.w &&
+              this.lina.y + this.lina.height >= 400 &&
+              this.lina.invulnerableTimer <= 0) {
             this.takeDamage(1);
           }
         }
@@ -596,9 +596,9 @@ export class GameEngine {
 
   // Take damage
   public takeDamage(amount: number) {
-    if (this.mickey.invulnerableTimer > 0) return;
+    if (this.lina.invulnerableTimer > 0) return;
     this.stats.hp = Math.max(0, this.stats.hp - amount);
-    this.mickey.invulnerableTimer = 50; // frames
+    this.lina.invulnerableTimer = 50; // frames
     soundManager.playHurt();
 
     if (this.stats.hp <= 0) {
@@ -612,8 +612,8 @@ export class GameEngine {
       if (p.collected) return;
       p.bobPhase += 0.05;
 
-      const mCenterX = this.mickey.x + this.mickey.width / 2;
-      const mCenterY = this.mickey.y + this.mickey.height / 2;
+      const mCenterX = this.lina.x + this.lina.width / 2;
+      const mCenterY = this.lina.y + this.lina.height / 2;
       const dist = Math.hypot(mCenterX - (p.x + p.w / 2), mCenterY - (p.y + p.h / 2));
 
       if (dist < 28) {
@@ -637,8 +637,8 @@ export class GameEngine {
     // Pins
     this.level.pins.forEach(pin => {
       if (pin.collected) return;
-      const mCenterX = this.mickey.x + this.mickey.width / 2;
-      const mCenterY = this.mickey.y + this.mickey.height / 2;
+      const mCenterX = this.lina.x + this.lina.width / 2;
+      const mCenterY = this.lina.y + this.lina.height / 2;
       const dist = Math.hypot(mCenterX - (pin.x + 16), mCenterY - (pin.y + 16));
 
       if (dist < 32) {
@@ -661,7 +661,7 @@ export class GameEngine {
   // Check dialogues
   private checkDialogues() {
     for (const d of this.level.dialogues) {
-      if (!d.shown && d.triggerX !== undefined && this.mickey.x >= d.triggerX) {
+      if (!d.shown && d.triggerX !== undefined && this.lina.x >= d.triggerX) {
         d.shown = true;
         this.currentDialogue = d;
         break;
@@ -671,7 +671,7 @@ export class GameEngine {
 
   // Camera tracking
   private updateCamera() {
-    const targetX = this.mickey.x - this.viewWidth / 2 + this.mickey.width / 2;
+    const targetX = this.lina.x - this.viewWidth / 2 + this.lina.width / 2;
     this.cameraX += (targetX - this.cameraX) * 0.1;
 
     // Clamps
@@ -679,7 +679,7 @@ export class GameEngine {
     const maxCamX = Math.max(0, this.level.width - this.viewWidth);
     if (this.cameraX > maxCamX) this.cameraX = maxCamX;
 
-    const targetY = this.mickey.y - this.viewHeight / 2 + this.mickey.height / 2;
+    const targetY = this.lina.y - this.viewHeight / 2 + this.lina.height / 2;
     this.cameraY += (targetY - this.cameraY) * 0.08;
     if (this.cameraY < 0) this.cameraY = 0;
     const maxCamY = Math.max(0, this.level.height - this.viewHeight);

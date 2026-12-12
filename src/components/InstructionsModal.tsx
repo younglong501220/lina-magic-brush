@@ -17,7 +17,7 @@ export const InstructionsModal: React.FC<InstructionsModalProps> = ({ isOpen, on
           <div className="flex items-center gap-2">
             <Wand2 className="w-5 h-5 text-sky-400" />
             <h3 className="text-lg font-bold text-slate-100">
-              《傳奇米奇：荒廢之國的畫筆》操作與哲學指南
+              《琳娜的魔法畫筆：褪色之地》操作與哲學指南
             </h3>
           </div>
           <button
@@ -42,7 +42,7 @@ export const InstructionsModal: React.FC<InstructionsModalProps> = ({ isOpen, on
                   🖌️ 油漆（Paint · 藍色）—— 創造與修復
                 </span>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  將虛幻半透明的藍圖平台「實體化」為安全落腳點；噴塗墨水怪（Blotlings）可感化淨化牠們成為歡樂友善的夥伴。多用油漆將開啟象徵生機重煥的【守護者結局】。
+                  將虛幻半透明的藍圖平台「實體化」為安全落腳點；噴塗墨滴怪（Inklings）可感化淨化牠們成為歡樂友善的夥伴。多用油漆將開啟象徵生機重煥的【守護者結局】。
                 </p>
               </div>
 
@@ -99,8 +99,8 @@ export const InstructionsModal: React.FC<InstructionsModalProps> = ({ isOpen, on
             </h4>
             <ul className="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
               <li>顏料槽消耗過快時不必驚慌，畫筆會緩慢自動吸收周圍游離色彩，關卡中亦有藍綠顏料滴可拾取。</li>
-              <li>「迴旋攻擊」能擊退近距離撲上來的墨水怪，並擊碎從空中掉落的腐蝕墨滴。</li>
-              <li>在第三章面對強大的「影之污斑」時，你可以選擇將它的雙觸手與核心用油漆填滿（感化）或是用溶劑消融（毀滅），觸發專屬最終結局！</li>
+              <li>「迴旋攻擊」能擊退近距離撲上來的墨滴怪，並擊碎從空中掉落的腐蝕墨滴。</li>
+              <li>在第三章面對強大的「墨影巨怪」時，你可以選擇將它的雙觸手與核心用油漆填滿（感化）或是用溶劑消融（毀滅），觸發專屬最終結局！</li>
             </ul>
           </div>
         </div>
