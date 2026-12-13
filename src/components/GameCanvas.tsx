@@ -183,7 +183,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       className="relative w-full flex flex-col items-center justify-center select-none"
     >
       {/* Canvas Wrapper */}
-      <div className="relative w-full max-w-5xl aspect-[16/9] bg-slate-950 rounded-2xl overflow-hidden border-2 border-slate-700/80 shadow-[0_12px_40px_rgba(0,0,0,0.8)]">
+      <div data-lf="frame" className="relative w-full max-w-5xl aspect-[16/9] bg-slate-950 rounded-2xl overflow-hidden border-2 border-slate-700/80 shadow-[0_12px_40px_rgba(0,0,0,0.8)]">
         <canvas
           ref={canvasRef}
           width={880}
@@ -271,7 +271,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       </div>
 
       {/* On-Screen Mobile/Tablet Virtual Controls (Responsive) */}
-      <div className="w-full max-w-5xl mt-3 p-3 bg-slate-900/60 rounded-xl border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div data-lf="controls" className="w-full max-w-5xl mt-3 p-3 bg-slate-900/60 rounded-xl border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
         {/* Left D-pad */}
         <div className="flex items-center gap-2">
           <span className="text-slate-400 text-[11px] hidden sm:inline mr-1">觸控輔助:</span>
